@@ -1,0 +1,279 @@
+/* ---------- Filters ---------- */
+
+.work__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.work__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.work__filter:hover {
+  border-color: var(--paper);
+}
+
+.work__filter.is-active {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--suite);
+}
+
+.work__count {
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
+
+/* ---------- Groups ----------
+   Desktop: a four-column grid. The group heading sits in the first column
+   and stays in view while the three columns of work scroll past. */
+
+.work__group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.work__group-head {
+  grid-column: 1;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.work__group-title {
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-stretch: var(--semi-condensed);
+  line-height: 1.1;
+}
+
+.work__group-note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--gray);
+  max-width: 18em;
+}
+
+.work__grid {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+
+/* Motion bento: a tall card spans two rows,
+   the featured title sequence spans two columns. */
+.work__grid--motion {
+  grid-auto-flow: row dense;
+}
+
+.card--tall {
+  grid-row: span 2;
+}
+
+.card--wide {
+  grid-column: span 2;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius-frame);
+}
+
+.card__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--monitor);
+  border-radius: var(--radius-frame);
+}
+
+.card__frame--vertical {
+  aspect-ratio: 9 / 16;
+}
+
+.card__frame--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+/* A tall card fills the height of the two rows beside it. */
+.card--tall .card__frame {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-height: 320px;
+}
+
+.card__poster,
+.card__preview {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__preview {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card__preview.is-on {
+  opacity: 1;
+}
+
+.card__chip {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #f2f2f2;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.card__play {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #000;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+}
+
+.card:hover .card__play,
+.card:focus-visible .card__play {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .card__play {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card__credits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.card__title {
+  font-size: 1.1875rem;
+  font-weight: 650;
+  font-stretch: var(--semi-condensed);
+  line-height: 1.25;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+.card__meta span + span {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .work__group {
+    grid-template-columns: 1fr;
+  }
+
+  .work__group-head {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .work__group-note {
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .work__grid {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Short-form: swipeable row of reels, like the feeds they were made for */
+  .work__grid--short-form {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .work__grid--short-form::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work__grid--short-form .card {
+    scroll-snap-align: start;
+  }
+
+  .work__grid--motion,
+  .work__grid--long-form {
+    grid-template-columns: 1fr;
+  }
+
+  .card--tall,
+  .card--wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .card--tall .card__frame {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+  }
+}

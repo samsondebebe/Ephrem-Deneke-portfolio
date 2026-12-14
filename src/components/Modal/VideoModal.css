@@ -1,0 +1,183 @@
+/* The viewer is always a dark screening room, whichever theme is active. */
+.viewer {
+  --paper: #ecebe6;
+  --gray: #9b9b97;
+  --suite: #111;
+  --line: rgba(236, 235, 230, 0.13);
+  --line-strong: rgba(236, 235, 230, 0.34);
+
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  overflow-y: auto;
+  background: #070707;
+  color: var(--paper);
+  padding: clamp(1rem, 3vw, 2rem);
+  animation: viewer-in 0.3s ease both;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.viewer__panel {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.viewer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9375rem;
+  color: var(--gray);
+}
+
+.viewer__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.25rem;
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.viewer__stage {
+  display: flex;
+  justify-content: center;
+  background: #000;
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+}
+
+.viewer__video {
+  width: 100%;
+  max-height: 72vh;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+/* YouTube embeds reuse the player frame and need the iframe chrome cleared. */
+iframe.viewer__video {
+  display: block;
+  border: 0;
+}
+
+.viewer__external a {
+  text-decoration: none;
+}
+
+/* Details */
+.viewer__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding-top: 0.75rem;
+}
+
+.viewer__heading {
+  grid-column: 1;
+}
+
+.viewer__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  font-stretch: var(--condensed);
+  line-height: 1;
+}
+
+.viewer__client {
+  margin-top: 0.4rem;
+  color: var(--gray);
+}
+
+.viewer__desc {
+  grid-column: 1;
+  color: var(--gray);
+  max-width: 36em;
+}
+
+.viewer__facts {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.viewer__facts dt {
+  font-size: 0.8125rem;
+  color: var(--gray);
+}
+
+.viewer__facts dd {
+  font-weight: 500;
+}
+
+.viewer__nav {
+  grid-column: 1;
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+/* Vertical videos: player on the left, details on the right */
+.viewer__panel--vertical {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.viewer__panel--vertical .viewer__top {
+  grid-column: 1 / -1;
+}
+
+.viewer__panel--vertical .viewer__video {
+  width: auto;
+  height: min(80vh, 860px);
+  max-height: none;
+  aspect-ratio: 9 / 16;
+}
+
+.viewer__panel--vertical .viewer__info {
+  grid-template-columns: 1fr;
+  padding-top: 0;
+}
+
+.viewer__panel--vertical .viewer__facts {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+@media (max-width: 860px) {
+  .viewer__info {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer__facts {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .viewer__panel--vertical {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer__panel--vertical .viewer__stage {
+    justify-self: center;
+  }
+
+  .viewer__panel--vertical .viewer__video {
+    height: min(72vh, 640px);
+  }
+}

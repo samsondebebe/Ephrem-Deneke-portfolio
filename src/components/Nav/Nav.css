@@ -1,0 +1,153 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav--solid {
+  background: var(--nav-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.nav__bar {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Brand */
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* The logo file is white artwork, so it's used as a mask:
+   it takes the current text colour in both themes. */
+.nav__mark {
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  -webkit-mask: url('/ephrem-creative-logo.svg') center / contain no-repeat;
+  mask: url('/ephrem-creative-logo.svg') center / contain no-repeat;
+}
+
+.nav__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-stretch: var(--semi-condensed);
+  letter-spacing: -0.005em;
+}
+
+/* Desktop links */
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+}
+
+.nav__links a {
+  font-size: 0.9375rem;
+  color: var(--gray);
+  transition: color 0.2s ease;
+}
+
+.nav__links a:hover {
+  color: var(--paper);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav__theme {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gray);
+  transition: color 0.2s ease;
+}
+
+.nav__theme:hover {
+  color: var(--paper);
+}
+
+.nav__cta {
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+/* Mobile */
+.nav__menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.nav__menu-btn span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav__menu-btn span:first-child {
+  top: 16px;
+}
+
+.nav__menu-btn span:last-child {
+  top: 23px;
+}
+
+.nav__menu-btn.is-open span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.nav__menu-btn.is-open span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nav__drawer {
+  border-top: 1px solid var(--line);
+  height: calc(100dvh - var(--nav-h));
+  background: var(--suite);
+}
+
+.nav__drawer nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.5rem;
+}
+
+.nav__drawer a {
+  font-size: 2.75rem;
+  font-weight: 800;
+  font-stretch: var(--condensed);
+  line-height: 1.25;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__menu-btn {
+    display: block;
+  }
+}

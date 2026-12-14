@@ -1,0 +1,36 @@
+.cursor-ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.08) 0%,
+    rgba(112, 0, 255, 0.04) 30%,
+    rgba(112, 0, 255, 0.01) 50%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+  transition: opacity 0.3s ease;
+}
+
+[data-theme="light"] .cursor-ambient-glow {
+  background: radial-gradient(
+    circle,
+    rgba(0, 180, 216, 0.06) 0%,
+    rgba(114, 9, 183, 0.03) 35%,
+    transparent 70%
+  );
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ambient-glow {
+    display: none;
+  }
+}
